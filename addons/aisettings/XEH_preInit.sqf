@@ -39,7 +39,7 @@ afi_aiSettings_skillClassTooltips = [
 
 {
 	private _mainClass = _x;
-	private _prettySubCategoryName = _mainClass; //Foreach main AI type, create a new subcategory
+	private _prettySubCategoryName = _mainClass; //forEach main AI type, create a new subcategory
 	{
 		private _settingName = ["afi_aiSkillPreset",_mainClass,_x] joinString "_";
 		private _prettyName = _x;
