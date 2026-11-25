@@ -15,7 +15,6 @@
 *.swp
 *.zip
 ArmaScriptCompiler.exe
-CHANGELOG.md
 extensions/vcproj32/*
 extensions/vcproj64/*
 hemtt
@@ -30,5 +29,6 @@ template/*
 texHeaders.bin
 Thumbs.db
 tools/temp
+tools/svg_autotest/generated/
 .github/copilot-instructions.md
 .hemttprivatekey

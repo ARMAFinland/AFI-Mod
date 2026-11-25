@@ -1,4 +1,3 @@
 #define MAJOR 1
 #define MINOR 9
-#define PATCH 1
-#define BUILD 1
+#define PATCH 2

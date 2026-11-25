@@ -70,6 +70,8 @@ The project is split into independent addons under the `addons/` folder. Each ad
   - Provides framework support for AFI mission setups.
 - ORBAT Export (`orbat_export`)
   - Adds ORBAT export tools for 3DEN event JSON exports.
+- SVG Autotest (`svg_autotest`)
+  - Copies terrain names and prepares batch SVG exports through ArmaSVGExport.
 - CBA Settings Whitelist (`cba_settings_whitelist`)
   - Restricts which users are allowed to modify CBA settings.
 - Logo (`logo`)
@@ -100,10 +102,33 @@ Common commands:
 - `buld_test.bat` - launches the mod for local testing
 - `debugMultiplayer.bat` - starts a local multiplayer debug setup
 
+### Batch SVG map export
+
+Enable AFI Mod, CBA, CBC, ACE3, [ArmaSVGExport](https://steamcommunity.com/sharedfiles/filedetails/?id=3668042555), and the terrain mods you want in Arma 3 Launcher. ArmaSVGExport uses a native extension and requires BattlEye to be disabled.
+
+1. Open any terrain in Eden. Under **Tools > AFI Common Tools**, select **Export world names** to copy the registered world class names, or **Generate SVG autotest** to copy the data needed by the generator.
+
+2. With the autotest data on the clipboard, run `tools\svg_autotest\generate.bat` from the AFI Mod folder. It keeps the window open so you can read the result. Alternatively, run this from a Windows PowerShell window in the AFI-Mod folder:
+
+   ```powershell
+   .\tools\svg_autotest\generate.ps1
+   ```
+
+   The helper clears and recreates `generated` beside the script every time. **All files in that folder are deleted**, so do not store anything else there. If that path contains spaces or non-ASCII characters, it uses `C:\Users\Public\AFI_SVG_Autotest` instead (or the equivalent public user folder). An existing fallback folder is cleared only if created by this helper. The output path must contain only ASCII characters and no spaces; if necessary, choose a new location with `-OutputDirectory`. An existing custom directory is not overwritten.
+
+3. Close Arma and paste the `-autotest` parameter copied by the helper into the Launcher's startup parameters. The parameter is also printed in the helper window. Launch again with the same mods. The game loads each terrain, invokes ArmaSVGExport, and advances to the next mission. VR is excluded from the generated autotest. Remove the parameter after the run.
+
+The export uses location names, contour lines and mountain height points; grid and tree objects are disabled, and roads are not simplified. ArmaSVGExport writes to its `Maps` directory and may replace SVGs with the same world names. Check the RPT for `AFI SVG autotest` and `<AutoTest` messages if a mission fails. The addon and helper do not verify the exported SVG files. Registered worlds can include terrains that cannot be loaded with the selected mods or DLC.
+
 Standard HEMTT usage:
 - `hemtt build`
 - `hemtt dev`
 - `hemtt release`
+
+Release notes are maintained in [CHANGELOG.md](CHANGELOG.md). Before publishing,
+update the version in `addons\main\script_version.hpp` and add a matching
+changelog entry. `hemtt publish` uses that entry for the Steam Workshop update;
+use `hemtt publish --dry-run` to preview it without uploading.
 
 ## Notes
 

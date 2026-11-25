@@ -1,0 +1,2 @@
+PREP(exportWorldNames);
+PREP(generateAutotest);
