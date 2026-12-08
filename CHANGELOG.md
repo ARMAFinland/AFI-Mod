@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.9.3]
+
+### Added
+- Eden action to export the current terrain to SVG, with output path and error notifications.
+
+### Changed
+- Enabled tree objects in batch SVG terrain exports.
+- Skip the SVG autotest addon when its dependencies are missing.
+
 ## [1.9.2]
 
 ### Added
