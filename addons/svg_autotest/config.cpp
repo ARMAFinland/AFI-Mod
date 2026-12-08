@@ -10,6 +10,7 @@ class CfgPatches {
         author[] = {"Tuntematon"};
         authorUrl = GITHUBLINK;
         VERSION_CONFIG;
+		skipWhenMissingDependencies = 1;
     };
 };
 
