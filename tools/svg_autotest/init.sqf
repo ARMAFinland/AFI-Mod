@@ -15,7 +15,7 @@
                 true, // - [0] : drawLocationNames
                 false, // - [1] : drawGrid
                 true, // - [2] : drawCountlines
-                false, // - [3] : drawTreeObjects
+                true, // - [3] : drawTreeObjects
                 true, // - [4] : drawMountainHeightpoints
                 false // - [5] : simpleRoads
             ]

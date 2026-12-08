@@ -8,6 +8,10 @@
 
 ## Export
 
+To export just the terrain open in Eden, select **Tools > AFI Common Tools > Export current map SVG**. The exporter returns its output path in a notification and the RPT; existing SVGs may be replaced. This action uses its own flags in the addon's `functions\fnc_exportCurrentMap.sqf`, separate from the batch settings below.
+
+For batch export:
+
 1. Launch Arma with the required mods and open any terrain in Eden.
 2. Select **Tools > AFI Common Tools > Generate SVG autotest**. The world list is copied to your clipboard.
 3. Run `generate.bat` in this folder. It creates the test missions and copies the `-autotest` launch parameter to your clipboard.
@@ -18,6 +22,6 @@ VR is skipped. SVGs are written to ArmaSVGExport's `Maps` folder and existing SV
 
 ## Settings and generated files
 
-Edit [init.sqf](init.sqf) to change the export flags. For example, set `drawTreeObjects` to `true` to export trees. Run `generate.bat` again to apply changes to all test missions.
+Edit [init.sqf](init.sqf) to change the export flags. For example, set `drawTreeObjects` to `false` to omit trees. Run `generate.bat` again to apply changes to all test missions.
 
 The generator clears its `generated` folder on each run; do not store other files there. If the script path contains spaces or non-ASCII characters, the generator uses `C:\Users\Public\AFI_SVG_Autotest` instead, or the equivalent public user folder. It clears an existing fallback folder only if it was created by this tool.

@@ -112,7 +112,7 @@ Describe 'SVG autotest generation' {
         $config | Should Not Match 'AFI_SVG\.vR'
         $init = Get-Content -LiteralPath (Join-Path $output 'AFI_SVG.Stratis\init.sqf') -Raw
         $flags = ($init -replace '(?m)//.*$', '') -replace '\s+', ''
-        $flags | Should Match '\[true,false,true,false,true,false\]'
+        $flags | Should Match '\[true,false,true,true,true,false\]'
         $init | Should Match 'endMission "END1"'
     }
 

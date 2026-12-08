@@ -22,7 +22,11 @@ class Display3DEN {
         class MenuStrip: ctrlMenuStrip {
             class Items {
                 class EGVAR(editor_enhancements,commonToolFolder) {
-                    items[] += {QGVAR(exportWorldNames), QGVAR(generateAutotest)};
+                    items[] += {QGVAR(exportCurrentMap), QGVAR(exportWorldNames), QGVAR(generateAutotest)};
+                };
+                class GVAR(exportCurrentMap) {
+                    text = "Export current map SVG";
+                    action = QUOTE(call FUNC(exportCurrentMap));
                 };
                 class GVAR(exportWorldNames) {
                     text = "Export world names";
