@@ -21,7 +21,7 @@ private _outputPath = [
         true, // drawLocationNames
         false, // drawGrid
         true, // drawCountlines
-        true, // drawTreeObjects
+        false, // drawTreeObjects
         true, // drawMountainHeightpoints
         false // simpleRoads
     ]

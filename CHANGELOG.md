@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.9.4]
+
+### Changed
+- Omit tree objects from single-map and batch SVG terrain exports by default.
+
 ## [1.9.3]
 
 ### Added

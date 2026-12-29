@@ -22,6 +22,6 @@ VR is skipped. SVGs are written to ArmaSVGExport's `Maps` folder and existing SV
 
 ## Settings and generated files
 
-Edit [init.sqf](init.sqf) to change the export flags. For example, set `drawTreeObjects` to `false` to omit trees. Run `generate.bat` again to apply changes to all test missions.
+Tree objects are omitted by default. Edit [init.sqf](init.sqf) to change the export flags; set `drawTreeObjects` to `true` to include trees. Run `generate.bat` again to apply changes to all test missions.
 
 The generator clears its `generated` folder on each run; do not store other files there. If the script path contains spaces or non-ASCII characters, the generator uses `C:\Users\Public\AFI_SVG_Autotest` instead, or the equivalent public user folder. It clears an existing fallback folder only if it was created by this tool.

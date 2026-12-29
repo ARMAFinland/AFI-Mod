@@ -120,7 +120,7 @@ For a single terrain, open it in Eden and select **Tools > AFI Common Tools > Ex
 
 3. Close Arma and paste the `-autotest` parameter copied by the helper into the Launcher's startup parameters. The parameter is also printed in the helper window. Launch again with the same mods. The game loads each terrain, invokes ArmaSVGExport, and advances to the next mission. VR is excluded from the generated autotest. Remove the parameter after the run.
 
-The export uses location names, contour lines, tree objects and mountain height points; the grid is disabled, and roads are not simplified. ArmaSVGExport writes to its `Maps` directory and may replace SVGs with the same world names. Check the RPT for `AFI SVG autotest` and `<AutoTest` messages if a mission fails. The addon and helper do not verify the exported SVG files. Registered worlds can include terrains that cannot be loaded with the selected mods or DLC.
+The export uses location names, contour lines and mountain height points; tree objects and the grid are disabled, and roads are not simplified. ArmaSVGExport writes to its `Maps` directory and may replace SVGs with the same world names. Check the RPT for `AFI SVG autotest` and `<AutoTest` messages if a mission fails. The addon and helper do not verify the exported SVG files. Registered worlds can include terrains that cannot be loaded with the selected mods or DLC.
 
 Standard HEMTT usage:
 - `hemtt build`
